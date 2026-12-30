@@ -4,8 +4,7 @@
 
 ## Live launcher concept
 
-- Custom domain: [windbyte.launcher.com](https://windbyte.launcher.com)
-- GitHub Pages fallback: [WINDBYTE-OS](https://selemelhosseny6-ux.github.io/WINDBYTE-OS/)
+- Main address: [WINDBYTE OS](https://selemelhosseny6-ux.github.io/WINDBYTE-OS/)
 - The current site is an installable-style web launcher preview, not native phone firmware.
 
 ## What works in the preview
