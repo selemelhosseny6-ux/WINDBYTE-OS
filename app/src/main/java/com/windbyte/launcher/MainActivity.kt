@@ -21,6 +21,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -63,7 +64,13 @@ class MainActivity : ComponentActivity() {
 private fun WindbyteApp() {
     var selectedApp by remember { mutableStateOf<WindApp?>(null) }
     var showAllApps by remember { mutableStateOf(false) }
-    var noteText by remember { mutableStateOf("") }
+    val context = LocalContext.current
+    val notePreferences = remember(context) {
+        context.getSharedPreferences("windnotes", android.content.Context.MODE_PRIVATE)
+    }
+    var noteText by remember(notePreferences) {
+        mutableStateOf(notePreferences.getString("saved_note", "") ?: "")
+    }
     var notificationsEnabled by remember { mutableStateOf(true) }
     var darkModeEnabled by remember { mutableStateOf(true) }
     var installedApps by remember { mutableStateOf(setOf("WindStore", "WindChat", "WindMusic", "WindMaps", "WindCamera", "WindGallery", "WindNotes", "WindBrowser", "WindSettings", "WindClock", "WindCalculator", "WindFiles", "WindWeather")) }
@@ -81,7 +88,10 @@ private fun WindbyteApp() {
             AppScreen(
                 app = selectedApp!!,
                 noteText = noteText,
-                onNoteChange = { noteText = it },
+                onNoteChange = {
+                    noteText = it
+                    notePreferences.edit().putString("saved_note", it).apply()
+                },
                 notificationsEnabled = notificationsEnabled,
                 onNotificationsChange = { notificationsEnabled = it },
                 darkModeEnabled = darkModeEnabled,
@@ -220,7 +230,7 @@ private fun AppScreen(
                         cursorColor = Gold
                     )
                 )
-                Text("Your note stays while the app remains open. Saving between launches comes next.", color = Soft.copy(alpha = 0.65f), fontSize = 11.sp)
+                Text("Saved automatically on this device.", color = Soft.copy(alpha = 0.65f), fontSize = 11.sp)
             }
             "WindSettings" -> {
                 SettingSwitch("Notifications", notificationsEnabled, onNotificationsChange)
