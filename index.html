@@ -1,208 +1,90 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#081326">
-  <meta name="description" content="Explore the WINDBYTE OS launcher concept for the WINDBYTE ONE X.">
-  <link rel="manifest" href="./manifest.json">
-  <link rel="icon" href="./icon.svg" type="image/svg+xml">
-  <title>WINDBYTE OS · Launcher Preview</title>
-  <style>
-    :root{color-scheme:dark;--bg:#071225;--panel:#101f37;--panel2:#172943;--gold:#d8b45a;--muted:#9aabc2;--white:#f5f7fb;--line:#ffffff20}
-    *{box-sizing:border-box}
-    body{margin:0;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 0,#203b60 0,#0b1930 38%,#050b15 100%);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}
-    button,input,textarea{font:inherit}
-    button{cursor:pointer}
-    .layout{width:min(100%,480px)}
-    .brand{text-align:center;margin:0 0 18px}
-    .brand-mark{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #d8b45a80;border-radius:14px;color:var(--gold);font-weight:900;letter-spacing:-2px}
-    .brand-name{margin:9px 0 3px;font-size:13px;letter-spacing:.25em;color:var(--gold);font-weight:800}
-    .brand-sub{margin:0;color:var(--muted);font-size:12px}
-    .device{width:min(100%,390px);margin:auto;padding:11px;border:1px solid #66758b;border-radius:42px;background:linear-gradient(145deg,#1b2636,#03070e 55%);box-shadow:0 32px 90px #000b, inset 0 1px 1px #ffffff35}
-    .screen{height:min(780px,82vh);min-height:610px;position:relative;overflow:hidden;border-radius:31px;background:linear-gradient(155deg,#152e4e 0%,#0b1b32 48%,#071225 100%);display:flex;flex-direction:column}
-    .status{height:38px;flex:none;padding:12px 21px 0;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#e5edf7}
-    .status-right{display:flex;gap:7px;align-items:center}
-    .signal{letter-spacing:2px;font-size:10px}
-    .battery{width:19px;height:9px;border:1px solid #dbe5f1;border-radius:3px;position:relative}
-    .battery:after{content:"";position:absolute;right:-3px;top:2px;width:2px;height:3px;background:#dbe5f1;border-radius:0 2px 2px 0}
-    .battery:before{content:"";position:absolute;inset:1px 3px 1px 1px;background:#dbe5f1;border-radius:1px}
-    .screen-content{padding:17px 18px 20px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#71829a transparent}
-    .home-date{font-size:11px;letter-spacing:.12em;color:#b9c7d9;text-transform:uppercase}
-    .clock{font-size:58px;line-height:1.1;font-weight:300;letter-spacing:-4px;margin:3px 0 2px}
-    .greeting{color:var(--muted);font-size:13px;margin:0 0 23px}
-    .feature{padding:16px;border:1px solid #ffffff20;border-radius:20px;background:linear-gradient(120deg,#ffffff16,#ffffff08);box-shadow:0 12px 26px #0002;margin-bottom:22px}
-    .eyebrow{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:800}
-    .feature strong{display:block;font-size:15px;margin:7px 0 4px}
-    .feature p{font-size:11px;color:var(--muted);margin:0;line-height:1.5}
-    .section-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 13px}
-    .section-head strong{font-size:13px}
-    .section-head span{font-size:10px;color:var(--muted)}
-    .app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px 7px}
-    .app{min-width:0;border:0;padding:0;background:none;color:var(--white);display:flex;flex-direction:column;align-items:center;gap:7px;font-size:10px}
-    .app-icon{width:48px;height:48px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#2a4568,#12243c);border:1px solid #ffffff24;box-shadow:0 7px 16px #0003;font-size:21px;transition:transform .16s,border-color .16s}
-    .app:active .app-icon{transform:scale(.94);border-color:var(--gold)}
-    .app-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-    .dock{display:flex;justify-content:space-around;padding:12px 8px;margin-top:22px;border:1px solid #ffffff20;border-radius:23px;background:#ffffff12;backdrop-filter:blur(12px)}
-    .dock .app-icon{width:45px;height:45px}
-    .bottom-nav{height:26px;flex:none;display:grid;place-items:center}
-    .gesture{width:104px;height:4px;border-radius:5px;background:#ffffffb8}
-    .page-head{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
-    .back{width:38px;height:38px;border-radius:13px;border:1px solid var(--line);background:#ffffff10;color:white;font-size:23px;line-height:1}
-    .page-title{font-size:21px;font-weight:750}
-    .page-sub{font-size:11px;color:var(--muted);margin-top:2px}
-    .card{padding:14px;margin:10px 0;border:1px solid var(--line);border-radius:17px;background:#ffffff0d}
-    .card-title{font-size:13px;font-weight:700}
-    .muted{color:var(--muted);font-size:11px;line-height:1.5}
-    .row{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .primary{border:0;border-radius:12px;padding:10px 13px;background:var(--gold);color:#111827;font-size:11px;font-weight:800}
-    .secondary{border:1px solid var(--line);border-radius:12px;padding:9px 12px;background:#ffffff0d;color:var(--white);font-size:11px}
-    .field,textarea{width:100%;margin-top:9px;padding:12px;border:1px solid #ffffff25;border-radius:12px;background:#071326;color:white;outline:none}
-    .field:focus,textarea:focus{border-color:var(--gold)}
-    textarea{min-height:180px;resize:vertical}
-    .app-list{display:grid;gap:9px}
-    .app-row{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #ffffff16;border-radius:15px;background:#ffffff0a}
-    .app-row .app-icon{width:42px;height:42px;flex:none}
-    .app-info{flex:1;min-width:0}
-    .app-info strong{font-size:12px}
-    .app-info p{margin:3px 0 0;font-size:10px;color:var(--muted)}
-    .switch{accent-color:var(--gold);width:18px;height:18px}
-    .search{margin:0 0 14px}
-    .notice{padding:11px 12px;border-radius:12px;background:#d8b45a15;border:1px solid #d8b45a45;color:#f1d99a;font-size:10px;line-height:1.5}
-    .result{font-size:25px;min-height:36px;padding:10px 2px;overflow-wrap:anywhere}
-    .keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
-    .key{padding:13px 5px;border:1px solid var(--line);border-radius:12px;background:#ffffff0e;color:white}
-    .key.operator{color:var(--gold)}
-    .empty{padding:28px 12px;text-align:center;color:var(--muted);font-size:12px}
-    @media(max-width:420px){body{padding:12px}.device{border-radius:35px}.screen{min-height:590px;height:82vh}.clock{font-size:53px}}
-    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081326">
+<meta name="description" content="WINDBYTE OS launcher concept for the WINDBYTE ONE X.">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="./icon.svg" type="image/svg+xml">
+<title>WINDBYTE OS · One X</title>
+<style>
+:root{color-scheme:dark;--bg:#071225;--panel:#10213a;--panel2:#172d49;--gold:#d8b45a;--text:#f5f7fb;--muted:#a7b6ca;--line:#ffffff20;--good:#8ed8b0}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:22px;background:radial-gradient(ellipse at 50% 0,#29466a 0,#0b1930 42%,#040912 100%);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;display:grid;place-items:center}button,input,textarea{font:inherit}button{cursor:pointer}.layout{width:min(100%,480px)}.brand{text-align:center;margin:0 0 16px}.brand-mark{display:inline-grid;place-items:center;width:42px;height:42px;border:1px solid #d8b45a88;border-radius:14px;color:var(--gold);font-weight:900;letter-spacing:-2px}.brand-name{margin:8px 0 3px;font-size:12px;letter-spacing:.25em;color:var(--gold);font-weight:850}.brand-sub{margin:0;color:var(--muted);font-size:11px}.device{width:min(100%,390px);margin:auto;padding:10px;border:1px solid #718096;border-radius:42px;background:linear-gradient(145deg,#1b2636,#03070e 55%);box-shadow:0 32px 90px #000b,inset 0 1px 1px #ffffff35}.screen{height:min(790px,84vh);min-height:620px;position:relative;overflow:hidden;border-radius:32px;background:linear-gradient(155deg,#183656 0%,#0b1b32 48%,#071225 100%);display:flex;flex-direction:column}.status{height:39px;flex:none;padding:12px 20px 0;display:flex;align-items:center;justify-content:space-between;font-size:11px;color:#e5edf7}.status-right{display:flex;gap:8px;align-items:center}.status button{border:0;background:none;color:inherit;padding:0;font-size:10px}.screen-content{padding:15px 17px 22px;overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#71829a transparent}.bottom-nav{height:25px;flex:none;display:grid;place-items:center}.gesture{width:104px;height:4px;border-radius:5px;background:#ffffffb8}.home-date{font-size:10px;letter-spacing:.13em;color:#b9c7d9;text-transform:uppercase}.clock{font-size:58px;line-height:1.1;font-weight:300;letter-spacing:-4px;margin:3px 0}.greeting{color:var(--muted);font-size:12px;margin:0 0 19px}.feature{padding:15px;border:1px solid #ffffff20;border-radius:19px;background:linear-gradient(120deg,#ffffff18,#ffffff08);margin-bottom:21px}.eyebrow{font-size:9px;letter-spacing:.18em;color:var(--gold);font-weight:850}.feature strong{display:block;font-size:14px;margin:7px 0 4px}.feature p{font-size:10px;color:var(--muted);margin:0;line-height:1.5}.section-head{display:flex;justify-content:space-between;align-items:center;margin:0 1px 12px}.section-head strong{font-size:12px}.section-head span{font-size:9px;color:var(--muted)}.app-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:17px 7px}.app{min-width:0;border:0;padding:0;background:none;color:var(--text);display:flex;flex-direction:column;align-items:center;gap:6px;font-size:9px}.app-icon{width:47px;height:47px;display:grid;place-items:center;border-radius:16px;background:linear-gradient(145deg,#2c4b70,#12243c);border:1px solid #ffffff24;box-shadow:0 7px 16px #0003;font-size:20px;transition:transform .16s,border-color .16s}.app:active .app-icon{transform:scale(.94);border-color:var(--gold)}.app-label{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.dock{display:flex;justify-content:space-around;padding:11px 7px;margin-top:19px;border:1px solid #ffffff20;border-radius:22px;background:#ffffff12;backdrop-filter:blur(12px)}.dock .app-icon{width:43px;height:43px}.page-head{display:flex;align-items:center;gap:11px;margin:1px 0 18px}.back{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:#ffffff10;color:white;font-size:22px}.page-title{font-size:20px;font-weight:780}.page-sub{font-size:10px;color:var(--muted);margin-top:2px}.card{padding:13px;margin:10px 0;border:1px solid var(--line);border-radius:16px;background:#ffffff0d}.card-title{font-size:12px;font-weight:750}.muted{color:var(--muted);font-size:10px;line-height:1.5}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.primary{border:0;border-radius:11px;padding:9px 12px;background:var(--gold);color:#111827;font-size:10px;font-weight:850}.secondary{border:1px solid var(--line);border-radius:11px;padding:8px 11px;background:#ffffff0d;color:var(--text);font-size:10px}.field,textarea{width:100%;margin-top:8px;padding:11px;border:1px solid #ffffff25;border-radius:11px;background:#071326;color:white;outline:none;font-size:11px}.field:focus,textarea:focus{border-color:var(--gold)}textarea{min-height:160px;resize:vertical}.app-list{display:grid;gap:8px}.app-row{display:flex;align-items:center;gap:10px;padding:10px;border:1px solid #ffffff16;border-radius:14px;background:#ffffff0a}.app-row .app-icon{width:40px;height:40px;flex:none}.app-info{flex:1;min-width:0}.app-info strong{font-size:11px}.app-info p{margin:3px 0 0;font-size:9px;color:var(--muted)}.pill{font-size:8px;color:var(--good);border:1px solid #8ed8b055;border-radius:20px;padding:4px 7px;white-space:nowrap}.search{margin:0 0 12px}.notice{padding:10px 11px;border-radius:11px;background:#d8b45a15;border:1px solid #d8b45a45;color:#f1d99a;font-size:9px;line-height:1.5}.result{font-size:25px;min-height:36px;padding:9px 2px;overflow-wrap:anywhere}.keypad{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:10px}.key{padding:12px 5px;border:1px solid var(--line);border-radius:11px;background:#ffffff0e;color:white}.key.operator{color:var(--gold)}.empty{padding:24px 10px;text-align:center;color:var(--muted);font-size:11px}.switch{accent-color:var(--gold);width:17px;height:17px}.task{display:flex;align-items:center;gap:9px;padding:9px 0;border-bottom:1px solid #ffffff12;font-size:11px}.task:last-child{border:0}.task input{accent-color:var(--gold)}.task.done span{text-decoration:line-through;color:var(--muted)}.toast{position:absolute;left:50%;bottom:34px;transform:translate(-50%,15px);opacity:0;pointer-events:none;background:#e9edf4;color:#152238;border-radius:20px;padding:9px 14px;font-size:10px;font-weight:700;transition:.2s;white-space:nowrap;z-index:5}.toast.show{opacity:1;transform:translate(-50%,0)}.quick{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}.quick button{padding:12px;border:1px solid var(--line);border-radius:13px;background:#ffffff0c;color:white;text-align:left;font-size:10px}.quick button.active{border-color:var(--gold);background:#d8b45a18}.quick b{display:block;margin-bottom:4px}.progress{height:6px;border-radius:10px;background:#ffffff18;overflow:hidden}.progress span{display:block;height:100%;width:0;background:var(--gold)}@media(max-width:420px){body{padding:10px}.device{border-radius:36px}.screen{min-height:600px;height:84vh}.clock{font-size:53px}}@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
 </head>
 <body>
-  <main class="layout">
-    <header class="brand">
-      <div class="brand-mark">WB</div>
-      <div class="brand-name">WINDBYTE TECHNOLOGIES</div>
-      <p class="brand-sub">WINDBYTE ONE X · Launcher concept</p>
-    </header>
-    <section class="device" aria-label="WINDBYTE phone preview">
-      <div class="screen">
-        <div class="status"><span id="status-time">--:--</span><span class="status-right"><span class="signal">● ● ●</span><span>Wi-Fi</span><span class="battery" aria-label="Battery"></span></span></div>
-        <div class="screen-content" id="view" aria-live="polite"></div>
-        <div class="bottom-nav"><div class="gesture"></div></div>
-      </div>
-    </section>
-  </main>
+<main class="layout">
+<header class="brand"><div class="brand-mark">WB</div><div class="brand-name">WINDBYTE TECHNOLOGIES</div><p class="brand-sub">WINDBYTE ONE X · OS concept</p></header>
+<section class="device" aria-label="WINDBYTE phone preview"><div class="screen">
+<div class="status"><span id="status-time">--:--</span><span class="status-right"><button id="quick-open" aria-label="Quick settings">● ● ●　Wi-Fi</button><span class="battery" aria-label="Battery"></span></span></div>
+<div class="screen-content" id="view" aria-live="polite"></div><div class="bottom-nav"><div class="gesture"></div></div><div class="toast" id="toast"></div>
+</div></section></main>
 <script>
-const coreApps=[
-  {name:'WindStore',icon:'▣',desc:'Discover and manage apps',kind:'store'},
-  {name:'WindChat',icon:'✉',desc:'Messages and conversations'},
-  {name:'WindMusic',icon:'♫',desc:'Your music library'},
-  {name:'WindMaps',icon:'⌖',desc:'Maps and navigation'},
-  {name:'WindCamera',icon:'◉',desc:'Capture photos and video'},
-  {name:'WindGallery',icon:'▧',desc:'Photos and albums'},
-  {name:'WindNotes',icon:'✎',desc:'Notes saved on this device',kind:'notes'},
-  {name:'WindBrowser',icon:'◎',desc:'Browse the web'},
-  {name:'WindSettings',icon:'⚙',desc:'Device preferences',kind:'settings'},
-  {name:'WindClock',icon:'◷',desc:'Time, alarms and timers',kind:'clock'},
-  {name:'WindCalculator',icon:'＋',desc:'Everyday calculations',kind:'calculator'},
-  {name:'WindFiles',icon:'▰',desc:'Your files and folders'},
-  {name:'WindWeather',icon:'☼',desc:'Weather overview'}
+'use strict';
+const CORE=[
+{name:'WindStore',icon:'▣',desc:'Discover apps and updates',kind:'store'},
+{name:'WindChat',icon:'✉',desc:'Messages and conversations'},
+{name:'WindMusic',icon:'♫',desc:'Your music library'},
+{name:'WindMaps',icon:'⌖',desc:'Maps and navigation'},
+{name:'WindCamera',icon:'◉',desc:'Capture photos and video'},
+{name:'WindGallery',icon:'▧',desc:'Photos and albums'},
+{name:'WindNotes',icon:'✎',desc:'Notes saved on this device',kind:'notes'},
+{name:'WindBrowser',icon:'◎',desc:'Browse the web'},
+{name:'WindSettings',icon:'⚙',desc:'Device preferences',kind:'settings'},
+{name:'WindClock',icon:'◷',desc:'Time, alarms and timers',kind:'clock'},
+{name:'WindCalculator',icon:'＋',desc:'Everyday calculations',kind:'calculator'},
+{name:'WindFiles',icon:'▰',desc:'Your files and folders'},
+{name:'WindWeather',icon:'☼',desc:'Weather overview'}
 ];
-const optionalApps=[
-  {name:'Roblox',icon:'⬡',desc:'Gaming · compatibility target',kind:'roblox'}
+const OPTIONAL=[
+{name:'WindTasks',icon:'✓',desc:'Keep track of little jobs',kind:'tasks'},
+{name:'WindFocus',icon:'◴',desc:'A simple focus timer',kind:'focus'}
 ];
-const allApps=[...coreApps,...optionalApps];
-const view=document.getElementById('view');
-const statusTime=document.getElementById('status-time');
-let currentPage='home';
-function updateClock(){
-  const now=new Date();
-  statusTime.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-  const clock=document.getElementById('home-clock');
-  const date=document.getElementById('home-date');
-  if(clock) clock.textContent=now.toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'});
-  if(date) date.textContent=now.toLocaleDateString([], {weekday:'long',month:'long',day:'numeric'});
-}
-setInterval(updateClock,1000);updateClock();
+const view=document.getElementById('view'),statusTime=document.getElementById('status-time'),toastNode=document.getElementById('toast');
+let page='home',toastTimer=null,focusTimer=null,focusLeft=300;
+function read(key,fallback){try{const v=localStorage.getItem(key);return v===null?fallback:JSON.parse(v)}catch(e){return fallback}}
+function write(key,value){try{localStorage.setItem(key,JSON.stringify(value));return true}catch(e){return false}}
+function toast(message){toastNode.textContent=message;toastNode.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>toastNode.classList.remove('show'),1900)}
+function installed(){return read('wb-installed',[])}
+function isInstalled(name){return CORE.some(a=>a.name===name)||installed().includes(name)}
 function appButton(app){return '<button class="app" data-app="'+app.name+'" aria-label="Open '+app.name+'"><span class="app-icon">'+app.icon+'</span><span class="app-label">'+app.name+'</span></button>'}
-function showHome(){
-  currentPage='home';
-  view.innerHTML='<div class="home-date" id="home-date"></div><div class="clock" id="home-clock"></div><p class="greeting">Your day. Your way.</p>'+
-    '<section class="feature"><div class="eyebrow">WELCOME TO WINDBYTE</div><strong>A little more you in every tap.</strong><p>Meet the first launcher concept for WINDBYTE ONE X.</p></section>'+
-    '<div class="section-head"><strong>Favourite apps</strong><span>WINDBYTE OS 1.0</span></div>'+
-    '<div class="app-grid">'+coreApps.slice(0,8).map(appButton).join('')+'</div>'+
-    '<div class="dock">'+coreApps.slice(8,12).map(appButton).join('')+'</div>'+
-    '<div style="margin-top:19px">'+appButton(coreApps[12])+'</div>';
-  updateClock();
-}
-function pageHeader(title,subtitle='WINDBYTE OS'){return '<div class="page-head"><button class="back" data-home aria-label="Back to home">‹</button><div><div class="page-title">'+title+'</div><div class="page-sub">'+subtitle+'</div></div></div>'}
-function openApp(name){
-  const app=allApps.find(item=>item.name===name);if(!app)return;
-  currentPage=name;
-  let html=pageHeader(name,app.desc);
-  if(name==='WindStore'){
-    html+='<p class="muted">Official WINDBYTE apps come with the launcher. More apps can be added as the platform grows.</p><input class="field search" id="store-search" placeholder="Search apps..." aria-label="Search apps"><div class="app-list" id="store-list"></div><p class="muted">Store preview only. App downloads and updates are not connected yet.</p>';
-  }else if(name==='WindNotes'){
-    html+='<div class="card"><div class="row"><strong class="card-title">Quick note</strong><span class="muted" id="note-state">Auto-save on</span></div><textarea id="note-text" placeholder="Write an idea..."></textarea><div class="row"><span class="muted">Saved in this browser</span><button class="secondary" id="clear-note">Clear</button></div></div>';
-  }else if(name==='WindSettings'){
-    html+='<div class="card"><div class="card-title">Connections</div><div class="row" style="margin-top:14px"><span>Wi-Fi</span><input class="switch" type="checkbox" checked></div><div class="row" style="margin-top:14px"><span>Bluetooth</span><input class="switch" type="checkbox"></div></div><div class="card"><div class="card-title">Display</div><div class="row" style="margin-top:14px"><span>Dark appearance</span><input class="switch" type="checkbox" checked></div></div><div class="card"><div class="card-title">About device</div><p class="muted">WINDBYTE ONE X<br>WINDBYTE OS 1.0 · Launcher preview</p></div>';
-  }else if(name==='WindCalculator'){
-    html+='<div class="card"><div class="muted">CALCULATOR</div><div class="result" id="calc-display">0</div><div class="keypad">'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+','='].map(k=>'<button class="key '+(['÷','×','−','+','='].includes(k)?'operator':'')+'" data-key="'+k+'">'+k+'</button>').join('')+'</div></div>';
-  }else if(name==='WindClock'){
-    html+='<div class="card"><div class="eyebrow">LOCAL TIME</div><div class="result" id="clock-large">--:--:--</div><p class="muted" id="clock-date"></p></div>';
-  }else if(name==='Roblox'){
-    html+='<div class="card"><div style="font-size:34px">⬡</div><strong class="card-title">Roblox compatibility target</strong><p class="muted">Roblox is not installed by this web preview. Compatibility will need to be tested on the eventual Android-based device.</p></div>';
-  }else{
-    html+='<div class="card"><div style="font-size:36px">'+app.icon+'</div><strong class="card-title">'+app.name+'</strong><p class="muted">'+app.desc+'. This app is listed in the WINDBYTE OS plan and its full features are still being developed.</p></div>';
-  }
-  view.innerHTML=html;
-  if(name==='WindStore')renderStore('');
-  if(name==='WindNotes')setupNotes();
-  if(name==='WindCalculator')setupCalculator();
-  if(name==='WindClock')updateClockPage();
-}
-function renderStore(query){
-  const list=document.getElementById('store-list');if(!list)return;
-  const matches=allApps.filter(a=>a.name.toLowerCase().includes(query.toLowerCase())||a.desc.toLowerCase().includes(query.toLowerCase()));
-  list.innerHTML=matches.map(a=>'<div class="app-row"><div class="app-icon">'+a.icon+'</div><div class="app-info"><strong>'+a.name+'</strong><p>'+a.desc+'</p></div><span class="muted">'+(coreApps.includes(a)?'Included':'Planned')+'</span></div>').join('')||'<div class="empty">No apps found</div>';
-}
-function setupNotes(){
-  const area=document.getElementById('note-text');const state=document.getElementById('note-state');
-  try{area.value=localStorage.getItem('windbyte-note')||'';}catch(e){state.textContent='Storage unavailable';}
-  area.addEventListener('input',()=>{try{localStorage.setItem('windbyte-note',area.value);state.textContent='Saved';}catch(e){state.textContent='Could not save';}});
-  document.getElementById('clear-note').addEventListener('click',()=>{area.value='';try{localStorage.removeItem('windbyte-note');state.textContent='Cleared';}catch(e){state.textContent='Storage unavailable';}});
-}
-function calculate(expression){
-  const tokens=expression.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+|[()+*/-]/g);
-  if(!tokens||tokens.join('')!==expression.replace(/\s/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'))throw Error('Invalid');
-  let i=0;
-  function factor(){if(tokens[i]==='-'){i++;return -factor();}if(tokens[i]==='+'){i++;return factor();}if(tokens[i]==='('){i++;const v=term();if(tokens[i++]!==')')throw Error('Bracket');return v;}const n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error('Number');return n;}
-  function term(){let v=factor();while(tokens[i]==='*'||tokens[i]==='/'){const op=tokens[i++],n=factor();v=op==='*'?v*n:v/n;}return v;}
-  function sum(){let v=term();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],n=term();v=op==='+'?v+n:v-n;}return v;}
-  const result=sum();if(i!==tokens.length||!Number.isFinite(result))throw Error('Invalid');return String(Number(result.toFixed(8)));
-}
-function setupCalculator(){
-  let expression='';const display=document.getElementById('calc-display');
-  document.querySelectorAll('[data-key]').forEach(btn=>btn.addEventListener('click',()=>{
-    const key=btn.dataset.key;
-    if(key==='C')expression='';
-    else if(key==='='){try{expression=calculate(expression);}catch(e){expression='Error';}}
-    else{if(expression==='Error')expression='';expression+=key;}
-    display.textContent=expression||'0';
-  }));
-}
-function updateClockPage(){
-  const time=document.getElementById('clock-large'),date=document.getElementById('clock-date');
-  if(time){const now=new Date();time.textContent=now.toLocaleTimeString();date.textContent=now.toLocaleDateString([], {weekday:'long',year:'numeric',month:'long',day:'numeric'});}
-}
-document.addEventListener('click',event=>{
-  const app=event.target.closest('[data-app]');if(app){openApp(app.dataset.app);return;}
-  if(event.target.closest('[data-home]'))showHome();
-});
-document.addEventListener('input',event=>{if(event.target.id==='store-search')renderStore(event.target.value);});
-showHome();
-if('serviceWorker' in navigator && location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));}
+function updateTime(){const now=new Date();statusTime.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});const c=document.getElementById('home-clock'),d=document.getElementById('home-date');if(c)c.textContent=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});if(d)d.textContent=now.toLocaleDateString([],{weekday:'long',month:'long',day:'numeric'});const t=document.getElementById('clock-large'),dt=document.getElementById('clock-date');if(t)t.textContent=now.toLocaleTimeString();if(dt)dt.textContent=now.toLocaleDateString([],{weekday:'long',year:'numeric',month:'long',day:'numeric'})}
+setInterval(updateTime,1000);
+function home(){page='home';const fav=CORE.slice(0,8);view.innerHTML='<div class="home-date" id="home-date"></div><div class="clock" id="home-clock"></div><p class="greeting">Your day. Your way.</p><section class="feature"><div class="eyebrow">WINDBYTE ONE X</div><strong>A little more you in every tap.</strong><p>Welcome to your personal space. Built with care by WINDBYTE TECHNOLOGIES.</p></section><div class="section-head"><strong>Favourite apps</strong><span>OS 1.0 CONCEPT</span></div><div class="app-grid">'+fav.map(appButton).join('')+'</div><div class="dock">'+[CORE[8],CORE[0],CORE[10],CORE[6]].map(appButton).join('')+'</div><div class="row" style="margin-top:17px"><span class="muted">All your apps</span><button class="secondary" data-drawer>View all　›</button></div>';updateTime()}
+function header(title,sub){return '<div class="page-head"><button class="back" data-home aria-label="Back">‹</button><div><div class="page-title">'+title+'</div><div class="page-sub">'+sub+'</div></div></div>'}
+function openApp(name){const app=[...CORE,...OPTIONAL].find(a=>a.name===name);if(!app||!isInstalled(name)){toast('Install this app from WindStore first');return}page=name;let h=header(name,app.desc);
+if(name==='WindStore'){h+='<p class="muted">Apps made for the WINDBYTE experience.</p><input class="field search" id="store-search" placeholder="Search apps..." aria-label="Search apps"><div class="app-list" id="store-list"></div><div class="notice" style="margin-top:12px">Store demo: install status is saved in this browser. This preview does not download native phone apps.</div>'}
+else if(name==='WindNotes'){h+='<div class="card"><div class="row"><strong class="card-title">Quick note</strong><span class="muted" id="note-state">Auto-save on</span></div><textarea id="note-text" placeholder="Write an idea..."></textarea><div class="row"><span class="muted">Saved on this browser</span><button class="secondary" id="clear-note">Clear</button></div></div>'}
+else if(name==='WindSettings'){const settings=read('wb-settings',{wifi:true,bluetooth:false,dark:true,notifications:true});h+='<div class="card"><div class="card-title">Connections</div>'+settingRow('Wi-Fi','wifi',settings.wifi)+settingRow('Bluetooth','bluetooth',settings.bluetooth)+'</div><div class="card"><div class="card-title">Preferences</div>'+settingRow('Dark appearance','dark',settings.dark)+settingRow('Notifications','notifications',settings.notifications)+'</div><div class="card"><div class="card-title">About this device</div><p class="muted">WINDBYTE ONE X<br>WINDBYTE OS 1.0 · Web launcher preview<br>Build WB-001</p></div>'}
+else if(name==='WindCalculator'){h+='<div class="card"><div class="muted">CALCULATOR</div><div class="result" id="calc-display">0</div><div class="keypad">'+['7','8','9','÷','4','5','6','×','1','2','3','−','C','0','.','+','='].map(k=>'<button class="key '+(['÷','×','−','+','='].includes(k)?'operator':'')+'" data-key="'+k+'">'+k+'</button>').join('')+'</div></div>'}
+else if(name==='WindClock'){h+='<div class="card"><div class="eyebrow">LOCAL TIME</div><div class="result" id="clock-large">--:--</div><p class="muted" id="clock-date"></p></div>'}
+else if(name==='WindTasks'){h+='<div class="card"><strong class="card-title">My tasks</strong><form id="task-form" class="row" style="margin-top:10px"><input class="field" id="task-input" style="margin:0" maxlength="80" placeholder="Add a task..." required><button class="primary">Add</button></form><div id="task-list" style="margin-top:12px"></div></div>'}
+else if(name==='WindFocus'){h+='<div class="card"><div class="eyebrow">FOCUS SESSION</div><div class="result" id="focus-display">05:00</div><div class="progress"><span id="focus-progress"></span></div><p class="muted">A quiet five-minute focus session.</p><div class="row"><button class="primary" id="focus-start">Start</button><button class="secondary" id="focus-reset">Reset</button></div></div>'}
+else if(name==='WindBrowser'){h+='<div class="card"><strong class="card-title">Search the web</strong><form id="web-form"><input class="field" id="web-query" placeholder="Enter a search..." required><button class="primary" style="margin-top:10px">Search</button></form><p class="muted">Opens search results in a new browser tab.</p></div>'}
+else if(name==='WindFiles'){h+='<div class="card"><strong class="card-title">Device storage</strong><p class="muted">This preview keeps notes and tasks in this browser. It cannot browse your phone files.</p><div class="row"><span class="muted">Saved note</span><span class="pill">'+(read('wb-note','')?'Available':'Empty')+'</span></div><div class="row" style="margin-top:10px"><span class="muted">Tasks saved</span><span class="pill">'+read('wb-tasks',[]).length+'</span></div></div>'}
+else if(name==='WindWeather'){h+='<div class="card"><div style="font-size:34px">☼</div><strong class="card-title">Weather preview</strong><p class="muted">Live weather needs a weather service connection. This screen is a design preview for now.</p></div>'}
+else if(name==='WindCamera'||name==='WindGallery'){h+='<div class="card"><div style="font-size:34px">'+app.icon+'</div><strong class="card-title">'+app.name+' is in the app lineup</strong><p class="muted">Camera and photo-library access need native phone permissions. Those features will come with the real device software.</p></div>'}
+else if(name==='WindChat'||name==='WindMusic'||name==='WindMaps'){h+='<div class="card"><div style="font-size:34px">'+app.icon+'</div><strong class="card-title">'+app.name+'</strong><p class="muted">This app is included in the planned WINDBYTE system. Its full service is not connected in this browser preview yet.</p></div>'}
+view.innerHTML=h;
+if(name==='WindStore'){renderStore('');document.getElementById('store-search').addEventListener('input',e=>renderStore(e.target.value))}
+if(name==='WindNotes')setupNotes();if(name==='WindSettings')setupSettings();if(name==='WindCalculator')setupCalculator();if(name==='WindTasks')setupTasks();if(name==='WindFocus')setupFocus();if(name==='WindBrowser')document.getElementById('web-form').addEventListener('submit',e=>{e.preventDefault();window.open('https://www.google.com/search?q='+encodeURIComponent(document.getElementById('web-query').value),'_blank','noopener')});
+updateTime()}
+function settingRow(label,key,value){return '<div class="row" style="margin-top:13px"><span class="muted">'+label+'</span><input class="switch" type="checkbox" data-setting="'+key+'" '+(value?'checked':'')+' aria-label="'+label+'"></div>'}
+function renderStore(query){const list=document.getElementById('store-list');if(!list)return;const apps=[...CORE,...OPTIONAL].filter(a=>(a.name+' '+a.desc).toLowerCase().includes(query.toLowerCase()));list.innerHTML=apps.map(a=>'<div class="app-row"><div class="app-icon">'+a.icon+'</div><div class="app-info"><strong>'+a.name+'</strong><p>'+a.desc+'</p></div>'+(isInstalled(a.name)?'<span class="pill">Installed</span>':'<button class="primary" data-install="'+a.name+'">Install</button>')+'</div>').join('')||'<div class="empty">No apps found</div>';list.querySelectorAll('[data-install]').forEach(b=>b.addEventListener('click',()=>{const name=b.dataset.install;const list=installed();if(!list.includes(name))list.push(name);write('wb-installed',list);renderStore(document.getElementById('store-search').value);toast(name+' added to your apps')}))}
+function setupNotes(){const a=document.getElementById('note-text'),s=document.getElementById('note-state');a.value=read('wb-note','');a.addEventListener('input',()=>{s.textContent=write('wb-note',a.value)?'Saved':'Could not save'});document.getElementById('clear-note').addEventListener('click',()=>{a.value='';write('wb-note','');s.textContent='Cleared'})}
+function setupSettings(){document.querySelectorAll('[data-setting]').forEach(c=>c.addEventListener('change',()=>{const s=read('wb-settings',{wifi:true,bluetooth:false,dark:true,notifications:true});s[c.dataset.setting]=c.checked;write('wb-settings',s);toast('Preference saved')}))}
+function calculate(expr){const tokens=expr.replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-').match(/\d*\.?\d+|[()+*/-]/g);if(!tokens||tokens.join('')!==expr.replace(/\s/g,'').replace(/×/g,'*').replace(/÷/g,'/').replace(/−/g,'-'))throw Error('Invalid');let i=0;function factor(){if(tokens[i]==='-'){i++;return-factor()}if(tokens[i]==='+'){i++;return factor()}if(tokens[i]==='('){i++;const n=sum();if(tokens[i++]!==')')throw Error('Bracket');return n}const n=Number(tokens[i++]);if(!Number.isFinite(n))throw Error('Number');return n}function term(){let n=factor();while(tokens[i]==='*'||tokens[i]==='/'){const op=tokens[i++],v=factor();n=op==='*'?n*v:n/v}return n}function sum(){let n=term();while(tokens[i]==='+'||tokens[i]==='-'){const op=tokens[i++],v=term();n=op==='+'?n+v:n-v}return n}const n=sum();if(i!==tokens.length||!Number.isFinite(n))throw Error('Invalid');return String(Number(n.toFixed(8)))}
+function setupCalculator(){let expr='';const display=document.getElementById('calc-display');document.querySelectorAll('[data-key]').forEach(b=>b.addEventListener('click',()=>{const k=b.dataset.key;if(k==='C')expr='';else if(k==='='){try{expr=calculate(expr)}catch(e){expr='Error'}}else{if(expr==='Error')expr='';expr+=k}display.textContent=expr||'0'}))}
+function setupTasks(){const list=document.getElementById('task-list'),form=document.getElementById('task-form'),input=document.getElementById('task-input');function draw(){const tasks=read('wb-tasks',[]);list.innerHTML=tasks.map((t,i)=>'<label class="task '+(t.done?'done':'')+'"><input type="checkbox" data-task="'+i+'" '+(t.done?'checked':'')+'><span style="flex:1">'+escapeHTML(t.text)+'</span><button type="button" class="secondary" data-delete="'+i+'">×</button></label>').join('')||'<div class="empty">Nothing here yet. Add your first task.</div>';list.querySelectorAll('[data-task]').forEach(c=>c.addEventListener('change',()=>{const a=read('wb-tasks',[]);a[Number(c.dataset.task)].done=c.checked;write('wb-tasks',a);draw()}));list.querySelectorAll('[data-delete]').forEach(b=>b.addEventListener('click',()=>{const a=read('wb-tasks',[]);a.splice(Number(b.dataset.delete),1);write('wb-tasks',a);draw()}))}form.addEventListener('submit',e=>{e.preventDefault();const a=read('wb-tasks',[]);a.push({text:input.value.trim(),done:false});write('wb-tasks',a);input.value='';draw()});draw()}
+function escapeHTML(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function setupFocus(){const display=document.getElementById('focus-display'),bar=document.getElementById('focus-progress'),start=document.getElementById('focus-start');function draw(){const m=String(Math.floor(focusLeft/60)).padStart(2,'0'),s=String(focusLeft%60).padStart(2,'0');display.textContent=m+':'+s;bar.style.width=((300-focusLeft)/300*100)+'%'}start.addEventListener('click',()=>{if(focusTimer){clearInterval(focusTimer);focusTimer=null;start.textContent='Resume';return}start.textContent='Pause';focusTimer=setInterval(()=>{focusLeft=Math.max(0,focusLeft-1);draw();if(!focusLeft){clearInterval(focusTimer);focusTimer=null;start.textContent='Start';toast('Focus session complete')}} ,1000)});document.getElementById('focus-reset').addEventListener('click',()=>{clearInterval(focusTimer);focusTimer=null;focusLeft=300;start.textContent='Start';draw()});draw()}
+function drawer(){page='drawer';const apps=[...CORE,...OPTIONAL.filter(a=>isInstalled(a.name))];view.innerHTML=header('All apps','Your WINDBYTE app library')+'<input class="field search" id="drawer-search" placeholder="Find an app..."><div class="app-grid" id="drawer-grid">'+apps.map(appButton).join('')+'</div><p class="muted" style="margin-top:18px">More apps are available in WindStore.</p>';document.getElementById('drawer-search').addEventListener('input',e=>{document.getElementById('drawer-grid').innerHTML=apps.filter(a=>a.name.toLowerCase().includes(e.target.value.toLowerCase())).map(appButton).join('')})}
+function quickSettings(){page='quick';const s=read('wb-settings',{wifi:true,bluetooth:false,dark:true,notifications:true});view.innerHTML=header('Quick settings','Device controls')+'<div class="quick">'+[['Wi-Fi','wifi','Connected'],['Bluetooth','bluetooth','Nearby devices'],['Dark appearance','dark','Display'],['Notifications','notifications','Alerts']].map(x=>'<button data-quick="'+x[1]+'" class="'+(s[x[1]]?'active':'')+'"><b>'+x[0]+'</b>'+x[2]+' · '+(s[x[1]]?'On':'Off')+'</button>').join('')+'</div><div class="card"><strong class="card-title">WINDBYTE ONE X</strong><p class="muted">Quick controls are saved in this browser preview.</p></div>';view.querySelectorAll('[data-quick]').forEach(b=>b.addEventListener('click',()=>{const a=read('wb-settings',{wifi:true,bluetooth:false,dark:true,notifications:true});a[b.dataset.quick]=!a[b.dataset.quick];write('wb-settings',a);quickSettings()}))}
+document.addEventListener('click',e=>{const a=e.target.closest('[data-app]');if(a){openApp(a.dataset.app);return}if(e.target.closest('[data-home]')){if(focusTimer){clearInterval(focusTimer);focusTimer=null}home();return}if(e.target.closest('[data-drawer]')){drawer();return}});
+document.getElementById('quick-open').addEventListener('click',quickSettings);
+home();updateTime();
+if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
 </html>
