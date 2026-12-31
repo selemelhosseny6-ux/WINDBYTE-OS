@@ -4,41 +4,32 @@
 
 ## Live launcher concept
 
-- Main address: [WINDBYTE OS](https://selemelhosseny6-ux.github.io/WINDBYTE-OS/)
-- The current site is an installable-style web launcher preview, not native phone firmware.
+- Main address: https://selemelhosseny6-ux.github.io/WINDBYTE-OS/
+- This is an installable-style web launcher preview, not native phone firmware.
 
-## What works in the preview
+## Current launcher features
 
-- Responsive WINDBYTE home screen
-- Live clock and date
-- Official app shortcuts
-- WINDSTORE app catalogue with search
+- WINDBYTE home screen, live clock and app drawer
+- WindStore catalogue with search and browser-local install status for demo apps
 - WindNotes with local browser saving
-- WindSettings visual controls
-- WindCalculator with basic arithmetic
+- WindSettings with saved preview preferences
+- WindCalculator
 - WindClock
-- Offline caching through a service worker when the site is visited over HTTPS
+- WindTasks with locally saved task lists
+- WindFocus five-minute focus timer
+- Quick settings panel
+- Offline caching through a service worker when served over HTTPS
 
-## Official planned Wind apps
+## Planned built-in apps
 
 WindStore, WindChat, WindMusic, WindMaps, WindCamera, WindGallery, WindNotes, WindBrowser, WindSettings, WindClock, WindCalculator, WindFiles, and WindWeather.
 
-These are the planned built-in apps. Several are currently launcher placeholders and still need their own implementations.
-
-## Optional compatibility target
-
-Roblox is listed as a future compatibility target. This preview does not install or run Roblox.
-
-## Development roadmap
-
-1. Finish the launcher experience
-2. Build individual Wind apps
-3. Design WINDSTORE architecture and secure app delivery
-4. Evaluate an Android Open Source Project (AOSP) foundation
-5. Plan device-specific hardware and testing
+Several apps are currently interface previews and still need their own implementations or native device permissions.
 
 ## Important project status
 
-This repository does **not** contain a complete operating system, firmware image, or ready-to-install phone build. A native Android launcher and real hardware integration are future milestones.
+This repository does **not** contain a complete operating system, Android firmware image, or ready-to-install phone build. The WindStore install buttons demonstrate local app-list state only; they do not download native applications. Roblox compatibility remains a future research target, not a working feature.
+
+A native Android-based foundation, real app packaging, device-specific hardware integration, camera access, connectivity, and proper app distribution are future milestones.
 
 Hardware assembly and battery or charging work require knowledgeable adult supervision.
